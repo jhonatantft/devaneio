@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Devaneio</title>
+<meta name="description" content="Jogos 3D que abrem no navegador, sem instalar nada.">
+<meta name="theme-color" content="#0e0e10">
+<meta property="og:title" content="Devaneio">
+<meta property="og:description" content="Jogos 3D que abrem no navegador, sem instalar nada.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://jhonatantft.github.io/devaneio/catalogo/cartaz.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="catalogo/icone.svg" type="image/svg+xml">
+<link rel="preload" href="catalogo/balcao.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="catalogo/catalogo.css">
+</head>
+<body>
+<div id="site">
+  <header id="topo"><a href="./" class="marca">Devaneio</a><a class="git" href="https://github.com/jhonatantft/devaneio">Código no GitHub</a></header>
+  <main>
+    <section id="destaque" aria-label="Em destaque"></section>
+    <section id="fileira"><h2>Todos os jogos</h2><div class="cartoes"></div></section>
+  </main>
+  <noscript><p>Para jogar é preciso ligar o JavaScript.</p></noscript>
+  <footer>© 2026 jhonatantft. Código e arte abertos, sob a <a href="https://github.com/jhonatantft/devaneio/blob/main/LICENSE">licença MIT</a>.</footer>
+</div>
+<dialog id="detalhe" aria-label="Detalhes do jogo"></dialog>
+<div id="palco" hidden>
+  <div class="capa"><img class="fundo" alt=""><img class="logo" alt=""><i class="barra" role="status" aria-label="Carregando"></i></div>
+  <button type="button" id="voltar" aria-label="Voltar ao catálogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button>
+</div>
+<script type="module" src="catalogo/catalogo.js"></script>
+</body>
+</html>

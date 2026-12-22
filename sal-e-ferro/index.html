@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sal e Ferro</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./estilo.css">
+<script src="../comum/volta.js"></script>
+<script type="importmap">{"imports":{"three":"../comum/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="tela"></canvas>
+<div id="hud">
+  <div id="vida"><b></b><i></i></div>
+  <div id="mira"><s></s></div>
+  <div class="bi"><i></i><u></u></div><div class="bi"><i></i><u></u></div><div class="bi"><i></i><u></u></div><div class="bi"><i></i><u></u></div>
+  <div class="seta"></div><div class="seta"></div><div class="seta"></div>
+  <div id="exec"><kbd>E</kbd></div>
+  <div id="chefe"><span>O Contramestre</span><p><i></i></p><p class="at"><u></u></p></div>
+</div>
+<div id="nome"><h2>O Contramestre</h2><p>afundou com o navio e nunca largou o mastro</p></div>
+<div id="dica"></div>
+<section id="menu"><h1>Sal<em>e</em>Ferro</h1><p>O mar secou. O que ele guardava, não.</p><div class="acoes"><button id="jogar">Começar</button><a class="cat" href="../" data-catalogo>Catálogo</a></div><small><kbd>W A S D</kbd> andar <kbd>Mouse</kbd> câmera <kbd>Clique</kbd> golpear <kbd>Botão direito</kbd> mirar <kbd>R</kbd> puxar a âncora <kbd>Q</kbd> aparar <kbd>Espaço</kbd> esquivar <kbd>M</kbd> som</small></section>
+<section id="morte"><h2>Você afundou</h2></section>
+<section id="fim"><h2>Fim da demo</h2><p>O sino do farol tocou uma vez, longe, sem ninguém para puxar a corda.</p><div class="acoes"><button id="denovo">Jogar de novo</button><a class="cat" href="../" data-catalogo>Catálogo</a></div></section>
+<section id="pausa"><h2>Pausa</h2><p>Clique para voltar</p><a class="cat" href="../" data-catalogo>Catálogo</a></section>
+<div id="carga"><span>Sal e Ferro</span><p><i></i></p></div>
+<script type="module" src="./js/jogo.js"></script>
+</body>
+</html>
