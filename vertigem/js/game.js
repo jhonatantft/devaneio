@@ -20,11 +20,11 @@ const a = new V(), b = new V(), c = new V(), d = new V(), UP = new V(0, 1, 0), h
 let shake = 0, line = null, flip = 0, throwT = 9, jolt = 0, tint = 0; J.cut = () => { fx.cut(line); line = null; }; J.shake = k => { shake = Math.max(shake, k); }; J.jolt = k => { jolt = Math.max(jolt, k); };
 const say = (w, size, color, up = 1.5) => { a.copy(M.p).addScaledVector(b.setFromMatrixColumn(cam.matrixWorld, 0), (fx.r() < .5 ? -1 : 1) * 2.1); a.y += up; fx.word(w, a, color, size, M.v); };
 const M = createMove(city, {
-  line: R => { fx.cut(line); line = fx.line(R.at); tint = (tint + 1) % 3; fx.splat(R.at, R.n, TINT[tint], 2.2); throwT = 0; J.sound.line(R.t); J.count.lines++; if (fx.r() < .24) say('VUPT!', 1.5, TINT[tint]); },
-  release: (k, power) => { fx.cut(line); line = null; J.sound.release(M.v.y); if (k && fx.r() < .35) say(k === 2 ? 'UAU!' : 'ZÁS!', 1.4, YELLOW); fx.spray(hand, TINT[tint], 8, 5, M.v); },
-  jump: () => { J.sound.jump(); fx.ring(a.copy(M.p).addScaledVector(UP, -.8), UP, WHITE, 2.6, .35); }, hop: () => { J.sound.jump(); b.copy(M.v).normalize(); a.copy(M.p).addScaledVector(UP, -1); fx.splat(a, UP, PINK, 1.5); fx.ring(a, UP, CYAN, 3, .4); say('FLAP', 1.2, CYAN); },
-  land: k => { J.sound.land(k); shake = Math.max(shake, clamp(k / 60, .2, .8)); a.copy(M.p); a.y -= RAD - .06; fx.ring(a, UP, WHITE, 4 + k * .10, .5); fx.ring(a, UP, PINK, 2.5 + k * .07, .36); fx.spray(a, [PINK, CYAN, YELLOW], 14, 9); if (k > 26) say('TUM!', 1.8, YELLOW, 1.9); },
-  wall: w => { fx.cut(line); line = null; J.sound.step(1); jolt = Math.max(jolt, .4); a.copy(M.p).addScaledVector(w.n, -.7); fx.splat(a, w.n, TINT[tint], 1.4); }, kick: () => { J.sound.jump(); fx.ring(a.copy(M.p), b.copy(M.v).normalize(), CYAN, 3.2, .4); say('TCHÁ!', 1.3, PINK); },
+  line: R => { fx.cut(line); line = fx.line(R.at); tint = (tint + 1) % 3; fx.splat(R.at, R.n, TINT[tint], 2.2); throwT = 0; J.sound.line(R.t); J.count.lines++; if (fx.r() < .24) say('whoosh', 1.5, TINT[tint]); },
+  release: (k, power) => { fx.cut(line); line = null; J.sound.release(M.v.y); if (k && fx.r() < .35) say(k === 2 ? 'wow' : 'zap', 1.4, YELLOW); fx.spray(hand, TINT[tint], 8, 5, M.v); },
+  jump: () => { J.sound.jump(); fx.ring(a.copy(M.p).addScaledVector(UP, -.8), UP, WHITE, 2.6, .35); }, hop: () => { J.sound.jump(); b.copy(M.v).normalize(); a.copy(M.p).addScaledVector(UP, -1); fx.splat(a, UP, PINK, 1.5); fx.ring(a, UP, CYAN, 3, .4); say('flap', 1.2, CYAN); },
+  land: k => { J.sound.land(k); shake = Math.max(shake, clamp(k / 60, .2, .8)); a.copy(M.p); a.y -= RAD - .06; fx.ring(a, UP, WHITE, 4 + k * .10, .5); fx.ring(a, UP, PINK, 2.5 + k * .07, .36); fx.spray(a, [PINK, CYAN, YELLOW], 14, 9); if (k > 26) say('thud', 1.8, YELLOW, 1.9); },
+  wall: w => { fx.cut(line); line = null; J.sound.step(1); jolt = Math.max(jolt, .4); a.copy(M.p).addScaledVector(w.n, -.7); fx.splat(a, w.n, TINT[tint], 1.4); }, kick: () => { J.sound.jump(); fx.ring(a.copy(M.p), b.copy(M.v).normalize(), CYAN, 3.2, .4); say('swish', 1.3, PINK); },
 }), RAD = .82; Object.assign(J, { M, count: { lines: 0, drops: 0 } });
 
 // ---------- how she carries herself ----------

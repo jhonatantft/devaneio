@@ -2,7 +2,7 @@
 import { THREE, random, TAU } from './base.js';
 import { signature } from '../../shared/signature.js';
 const INK = ['#ff2d7a', '#19c8e6', '#ffd21f', '#ff6a2b', '#6a35d9', '#1b1238', '#fff3dc', '#14b98a'];
-const WORDS = ['CAFÉ', 'SOL', 'RADIO', 'NOVA', 'HOTEL', 'TAXI', 'DISCO', 'KM 0', 'CINEMA', 'NÃO', 'UP', 'NEON'];
+const WORDS = ['CAFÉ', 'SOL', 'RADIO', 'NOVA', 'HOTEL', 'TAXI', 'DISCO', 'KM 0', 'CINEMA', 'ZOOM', 'UP', 'NEON'];
 export function createPosters(size = 1024) {
   const c = document.createElement('canvas'), g = c.getContext('2d'), T = size / 4, r = random(77); c.width = c.height = size;
   for (let k = 0; k < 16; k++) {
