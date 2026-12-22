@@ -17,6 +17,19 @@ export const GAMES = [
     },
   },
   {
+    id: 'vertigem', name: 'Vertigem',
+    en: {
+      genre: 'Action adventure', summary: 'A city printed like a comic book. Swing on lines of ink, dive between the towers and win back the colors from a dragon folded out of misprinted pages.', tags: ['Action adventure', 'Comic book', 'Keyboard, gamepad or touch'],
+      specs: { 'Look': 'A comic in motion, with dots, ink and plates out of register', 'Download on opening': 'Under 1 MB', 'Runs on': 'Computers and phones' },
+      controls: [['Space', 'hold to swing, let go to fly'], ['A D', 'steer'], ['Shift', 'dive'], ['Mouse', 'look around'], ['P', 'pause'], ['M', 'sound']],
+    },
+    pt: {
+      genre: 'Ação e aventura', summary: 'Uma cidade impressa como gibi. Balance em linhas de tinta, mergulhe entre os prédios e recupere as cores de um dragão dobrado com páginas mal impressas.', tags: ['Ação e aventura', 'Gibi', 'Teclado, controle ou toque'],
+      specs: { 'Visual': 'Gibi em movimento, com retícula, nanquim e cores fora de registro', 'Baixa ao abrir': 'Menos de 1 MB', 'Roda em': 'Computador e celular' },
+      controls: [['Espaço', 'segurar para balançar, soltar para voar'], ['A D', 'direção'], ['Shift', 'mergulho'], ['Mouse', 'olhar em volta'], ['P', 'pausa'], ['M', 'som']],
+    },
+  },
+  {
     id: 'avesso', name: 'Avesso',
     en: {
       genre: 'Exploration', summary: 'A raft, a planet made of sea and one button that turns the whole world inside out. What was the far side becomes the sky.', tags: ['Exploration', 'Surreal', 'Keyboard, gamepad or touch'],
