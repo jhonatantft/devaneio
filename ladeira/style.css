@@ -31,7 +31,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0;tou
 #time small{display:block;font-size:.46em;color:var(--sun);margin-top:.25em}
 #minimap{position:absolute;left:calc(var(--m) + 8px);top:calc(var(--mt) + clamp(62px,13.5vmin,118px));height:min(33vh,230px);width:auto;overflow:visible;filter:drop-shadow(0 3px 5px rgba(50,14,40,.45))}
 #kiteTail{position:absolute;left:50%;bottom:calc(var(--mb) + 4px);width:clamp(190px,34vmin,290px);transform:translateX(-50%);overflow:visible;filter:drop-shadow(0 3px 4px rgba(50,14,40,.4))}
-#kiteTail .lasso{fill:rgba(255,244,220,.30);transition:fill .1s}#kiteTail .lasso.filled{fill:var(--lc)}
+#kiteTail .bow{fill:rgba(255,244,220,.30);transition:fill .1s}#kiteTail .bow.filled{fill:var(--lc)}
 #kiteTail .kite{transform-origin:28px 34px}#kiteTail.isReady .kite{animation:sway .5s steps(6) infinite}@keyframes sway{0%,100%{transform:rotate(-9deg) scale(1.12)}50%{transform:rotate(9deg) scale(1.22)}}
 #kiteTail text{font-size:20px;fill:var(--ink);opacity:0}#kiteTail.isReady text{opacity:1}
 #notice{position:absolute;left:0;right:0;top:21%;text-align:center;font-size:clamp(24px,5vmin,46px);text-shadow:0 2px 0 var(--as,#6d2a3e),0 4px 0 var(--as,#6d2a3e),0 8px 16px rgba(50,14,40,.45);color:var(--ac,var(--cream));opacity:0}
