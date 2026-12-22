@@ -3,7 +3,7 @@ import * as THREE from '../../shared/three.module.js';
 import { R, TAU, V, GLSL_SEA, random, walk, tangent, mix } from './base.js';
 import { Shape, hex } from './shape.js';
 import { GLSL_WARP } from './space.js';
-import { GLSL_LIGHT } from './light.js'; import { signature } from './signature.js';
+import { GLSL_LIGHT } from './light.js'; import { signature } from '../../shared/signature.js';
 import { GLSL_SOLID, frameOf } from './islands.js';
 const rigid = (U, more = {}, body = '') => new THREE.ShaderMaterial({ uniforms: { ...U, ...more }, side: THREE.DoubleSide, vertexShader: `attribute vec3 color; attribute float glow; varying vec3 vC, vP, vN, vO; varying float vG, vD; uniform float uT, uFill; void main() { vec3 p = position, n = normal; ${body} vC = color; vG = glow; vO = position; vD = 1.; vec4 wp = modelMatrix * vec4(p, 1.); vP = wp.xyz; vN = normalize(mat3(modelMatrix) * n); gl_Position = projectionMatrix * viewMatrix * wp; }`, fragmentShader: GLSL_SOLID.frag });
 const mesh = (g, m, o = 0) => { const x = new THREE.Mesh(g, m); x.frustumCulled = false; x.renderOrder = o; return x; };
@@ -18,7 +18,7 @@ export function createRaft(U) {
   S.box(-.72, .25, -.55, .52, .42, .52, hex('#4fa8a0')); S.box(-.72, .67, -.55, .56, .07, .56, WOOD2); S.ball(.72, .40, .75, .26, .22, .26, STRAW, 0, 9); S.tube([[.5, .32, 1.2], [.7, .30, 1.35], [.9, .32, 1.2], [.7, .36, 1.05], [.5, .38, 1.2]], .045, ROPE, 5);
   G.add(mesh(S.geometry(), rigid(U)));
   // sail: a curved triangle filled by the wind
-  { const ink = signature(), cut = signature(undefined, '#ffc58c'), c = document.createElement('canvas'), x = c.getContext('2d'); c.width = ink.width; c.height = ink.height; x.globalAlpha = .10; x.drawImage(cut, 2, 5); x.globalAlpha = 1; x.drawImage(ink, 0, 0); const t = new THREE.CanvasTexture(c), m = mesh(new THREE.PlaneGeometry(.66, .66 * c.height / c.width), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: .9, depthWrite: false }), 1); t.anisotropy = 8; m.rotation.y = Math.PI; m.position.set(-.215, .40, -2.125); G.add(m); }   // the boat builder's mark
+  { const ink = signature('#160603', 7, 1.9), cut = signature('#ffc58c'), c = document.createElement('canvas'), x = c.getContext('2d'); c.width = ink.width; c.height = ink.height; x.globalAlpha = .06; x.drawImage(cut, 2, 5); x.globalAlpha = 1; x.drawImage(ink, 0, 0); const t = new THREE.CanvasTexture(c), m = mesh(new THREE.PlaneGeometry(.44, .44 * c.height / c.width), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: .9, depthWrite: false }), 1); t.anisotropy = 8; m.rotation.y = Math.PI; m.position.set(-.31, .36, -2.125); G.add(m); }   // the boat builder's mark
   const L = new Shape(), A = [0, 4.75, .42], B = [0, .85, .66], C = [.16, .82, -2.15]; L.sheet((u, v) => { const p = [0, 1, 2].map(i => mix(mix(A[i], B[i], u), mix(A[i], C[i], u), v)); return p; }, 12, 12, (u, v) => { const s = Math.abs(u - .66) < .055 || Math.abs(u - .80) < .03; return s ? RED : SAIL.map(x => x * (.93 + .07 * Math.sin(u * 40))); }, .12);
   const fill = { uFill: { value: 1 } }; G.fill = fill; G.add(mesh(L.geometry(), rigid(U, fill, 'float w = clamp((4.75 - p.y) / 3.9, 0., 1.), d = clamp((.6 - p.z) / 2.7, 0., 1.), e = sin(w * 3.0) * sin(min(1., d / max(w, .05)) * 3.14159); p.x += uFill * e * .78 + sin(uT * 7. + p.z * 3. + p.y * 2.) * .035 * d; n = normalize(n + vec3(0., 0., 1.) * uFill * cos(min(1., d / max(w, .05)) * 3.14159) * .55 * sign(n.x + .001)); ')));
   // pennant

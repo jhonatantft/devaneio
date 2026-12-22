@@ -1,6 +1,7 @@
 // Sal e Ferro: asset loading, sunlight with its own shadows, sky, salt ground, water and static scenery.
 import * as THREE from 'three';
 import { openMesh, joinPlanes, download } from './mesh.js';
+import { signature } from '../../shared/signature.js';
 
 const HF = THREE.HalfFloatType;
 export const RET = { x0: -32, x1: 32, y0: -44, y1: 36 };        // ground rectangle; y = front = -z in the game
@@ -103,7 +104,13 @@ export async function createWorld(renderer, scene, C) {
   const light = new THREE.DirectionalLight(new THREE.Color(...layout.sunColor), layout.sunE); light.position.copy(U.sun.value).multiplyScalar(100); light.layers.enableAll(); scene.add(light, light.target);
   const pinned = (p, o = {}) => { const m = new THREE.Mesh(p.geo, dress(new THREE.MeshStandardMaterial({ ...baseMat({ ...p, metal: false }), side: o.side ?? THREE.FrontSide }), { light: p.light, esc: E[p.name], keyName: 'pinned', ...o })); m.layers.enable(1); m.layers.enable(3); m.matrixAutoUpdate = false; scene.add(m); return m; };
   const DETAIL = { uniforms: { tDet: U.tDet }, fPre: 'uniform sampler2D tDet;', fColor: 'vec3 dt = texture2D(tDet, vMapUv * 46.).rgb, dt2 = texture2D(tDet, vMapUv * 13.).rgb; diffuseColor.rgb *= .72 + .56 * dt.b * dt2.b * 1.7;', fNor: 'normal = normalize(normal + (tbn[0] * (dt.r - .5) + tbn[1] * (dt.g - .5)) * .7);', keyName: 'pinnedD' };
-  M.rock = pinned(rock, DETAIL); M.bone = pinned(bone, DETAIL); M.ship = pinned(ship, DETAIL); M.small = pinned(small, DETAIL);
+  // scrimshaw: the author's signature cut into the first rib of the whale
+  const cut = new THREE.CanvasTexture(signature('#000', 7, 1.5)); cut.anisotropy = 8; const uCut = { tCut: { value: cut }, mCut: { value: new THREE.Matrix4() } };
+  { const at = new THREE.Vector3(4.405, 1.48, 28.5), along = new THREE.Vector3(.185, .983, 0).normalize(), across = new THREE.Vector3(-along.y, along.x, 0), L = .56, H = L * cut.image.height / cut.image.width; uCut.mCut.value.set(along.x / L, along.y / L, 0, .5 - at.dot(along) / L, across.x / H, across.y / H, 0, .5 - at.dot(across) / H, 0, 0, 1 / .3, -at.z / .3, 0, 0, 0, 1); }
+  const SCRIMSHAW = { ...DETAIL, uniforms: { ...DETAIL.uniforms, ...uCut }, fPre: DETAIL.fPre + ' uniform sampler2D tCut; uniform mat4 mCut; vec3 cutAt; float cutIn;', keyName: 'pinnedS',
+    fColor: DETAIL.fColor + ' cutAt = (mCut * vec4(vWorld, 1.)).xyz; cutIn = step(abs(cutAt.z), 1.); float ink = texture2D(tCut, cutAt.xy).a * cutIn; diffuseColor.rgb *= mix(vec3(1.), vec3(.16, .11, .08), ink * .80);',
+    fNor: DETAIL.fNor + ' { vec2 e = vec2(.0028, .0075); vec2 g = vec2(texture2D(tCut, cutAt.xy + vec2(e.x, 0.)).a - texture2D(tCut, cutAt.xy - vec2(e.x, 0.)).a, texture2D(tCut, cutAt.xy + vec2(0., e.y)).a - texture2D(tCut, cutAt.xy - vec2(0., e.y)).a) * cutIn; vec3 ax = normalize((viewMatrix * vec4(mCut[0].x, mCut[1].x, mCut[2].x, 0.)).xyz), ay = normalize((viewMatrix * vec4(mCut[0].y, mCut[1].y, mCut[2].y, 0.)).xyz); normal = normalize(normal + (ax * g.x + ay * g.y) * .9); }' };
+  M.rock = pinned(rock, DETAIL); M.bone = pinned(bone, SCRIMSHAW); M.ship = pinned(ship, DETAIL); M.small = pinned(small, DETAIL);
   M.cloth = pinned(cloth, { side: THREE.DoubleSide, backdrop: true, keyName: 'cloth', uniforms: { uWind: U.wind }, vPre: 'attribute float extra; uniform float uWind;', vPos: `{ float k = extra; vec3 p = position; float r = sin(uT * .9 + p.x * .21 + p.y * .17) * .5 + sin(uT * 2.1 + p.y * .9 + p.x * .6) * .3 + sin(uT * 4.7 + p.y * 2.1 + p.z * 1.4) * .13; transformed += vec3(.35 + r * .5, .06 * r, .55 + r * .75) * k * uWind * .62; }`,
     fEmi: `{ float tras = max(dot(-normalize((vec4(normal, 0.) * viewMatrix).xyz) , uSun), 0.); totalEmissiveRadiance += diffuseColor.rgb * uSunColor * tras * .16 * sunShadow(vWorld + uSun * .25, uSun); }` });
 

@@ -32,7 +32,7 @@ sal-e-ferro/        each game has its own folder and also opens by itself
 avesso/
 ladeira/
 peleja/
-shared/             Three.js, the language switch and the way back, used by every game
+shared/             Three.js, the language switch, the way back and the author's signature, used by every game
 tools/              mesh and texture compression, and the brand lettering
 ```
 

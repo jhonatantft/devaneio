@@ -2,6 +2,7 @@
 import * as THREE from '../../shared/three.module.js';
 import { lim, mix, soft, pulls, PI, TAU } from './base.js';
 import { Shape, matrix, tom } from './shape.js';
+import { strokes } from '../../shared/signature.js';
 
 const V3 = THREE.Vector3;
 export const CREW = {
@@ -11,6 +12,12 @@ export const CREW = {
   pacoca: { name: 'Paçoca', color: '#e8743b', weight: .95 },
 };
 const SKIN = { duda: '#8f5636', bigode: '#c98f66', fiapo: '#e0ab80', pacoca: '#d08a45' };
+
+/** The author's signature: a plank facing +z with thin clay strokes pressed on it. */
+function sign(F, x, y, z, w) {
+  const S = strokes(1.1), e = w * .94 / S.w, X = x - S.w * e / 2, Y = y - S.h * e / 2 + S.base * e; F.box(x, y, z, w, w * .30, .035, '#e9b878', .018); const c = '#5a2f1c', front = z + .0175;
+  for (const L of S.lines) { const b = F.nv; L.forEach(([px, py, r], i) => { const q = L[Math.min(L.length - 1, i + 1)], o = L[Math.max(0, i - 1)], dx = q[0] - o[0], dy = q[1] - o[1], l = Math.hypot(dx, dy) || 1, R = (r * 1.5 + .12) * e, nx = -dy / l, ny = dx / l; for (const k of [1, 0, -1]) F.v(X + px * e + nx * k * R, Y + py * e + ny * k * R, front + (k ? .0005 : .0045), nx * k, ny * k, k ? .5 : 1, c); }); for (let i = 0; i < L.length - 1; i++) for (const k of [0, 1]) { const a = b + i * 3 + k; F.q(a, a + 1, a + 4, a + 3); } }
+}
 
 export function createKart(M, who, op = {}) {
   const mat = op.mat || M.material({ defs: { CHEER: 1 } }), g = new THREE.Group(), body = new THREE.Group(), skin = SKIN[who], J = {};
@@ -28,6 +35,7 @@ export function createKart(M, who, op = {}) {
   else if (who === 'bigode') { const c = '#a83e4c', c2 = '#c25562'; B.clay(5); B.box(0, .285, -.12, .66, .07, 1.36, '#b98350', .03); B.clay(); B.box(0, .44, .20, .80, .24, .72, c, .09); B.box(0, .58, .12, .56, .12, .56, c2, .05); B.box(0, .84, .50, .80, .72, .20, c, .10); B.box(0, .86, .41, .54, .52, .10, c2, .05); for (const s of [-1, 1]) { B.box(s * .39, .60, .12, .16, .26, .70, c, .075); B.roller([s * .39, .72, -.22], [s * .39, .72, .44], .085, .085, c2, 8); } for (let i = 0; i < 6; i++) B.ball((i % 3 - 1) * .17, .76 + (i / 3 | 0) * .22, .355, .022, '#f2cf6a', 5, 3); seat = .60; }
   else if (who === 'fiapo') { const P = []; for (let i = 0; i <= 18; i++) { const t = i / 18 * TAU; P.push([Math.sin(t) * .33 * (1 + .08 * Math.cos(t)), -Math.cos(t) * 1.08]); } B.enters(matrix(0, .31, -.06, 0, -PI / 2)); B.plate(P.map(p => [p[0], -p[1]]), 0, .09, '#38b0a8', .04, { side: '#fff3df' }); B.plate(P.map(p => [p[0] * .34, -p[1] * .93]), .05, .02, '#ffd23f', .008); B.exits(); B.box(0, .38, -.60, .40, .035, .07, '#ff6b5e', .015); B.box(0, .38, .62, .46, .035, .07, '#ff6b5e', .015); B.enters(matrix(0, .42, .84, 0, .5)); B.box(0, .10, 0, .05, .30, .20, '#ff6b5e', .02); B.exits(); seat = .40; }
   else { B.clay(5); B.box(0, .285, -.06, .46, .06, 1.24, '#b98350', .03); B.clay(6); B.lathe(0, .31, .06, [[0, 0], [.42, .0], [.47, .03], [.55, .30], [.60, .33], [.60, .37], [.55, .37], [.50, .32], [.43, .08], [0, .06]], '#b9c4cf', 18, { ez: 1.12 }); B.clay(); for (const s of [-1, 1]) { B.enters(matrix(s * .60, .60, .06)); B.thread([[0, 0, -.12], [s * .09, .02, -.08], [s * .11, .02, 0], [s * .09, .02, .08], [0, 0, .12]], .022, '#8c97a3', 5); B.exits(); } seat = .42; }
+  if (who === 'duda') sign(B, 0, .525, .652, .40);
   mesh(B);
   // wooden steering bar with rope in front
   const guide = group(body, 0, seat + (who === 'bigode' ? .30 : .28), who === 'fiapo' ? -.36 : -.38); { const F = new Shape(); F.roller([-.24, 0, 0], [.24, 0, 0], .032, .032, '#8a5a34', 6); for (const s of [-1, 1]) F.roller([s * .19, 0, 0], [s * .25, 0, 0], .043, .043, who === 'fiapo' ? '#ff6b5e' : '#3a2a34', 6); mesh(F, guide); const H = new Shape(), y0 = front.position.y + .05 - guide.position.y, z0 = front.position.z - guide.position.z; for (const s of [-1, 1]) H.thread([[s * .20, 0, 0], [s * .30, y0 * .5 - .05, z0 * .45], [s * .36, y0, z0]], .014, '#f2e4c4', 4); mesh(H, guide); }
@@ -80,7 +88,7 @@ export function createKart(M, who, op = {}) {
     const which = S.bang > .3 ? 'teeth' : S.ar > .35 ? 'oh' : S.party > .3 || S.turbo > .3 ? 'cackle' : Math.abs(S.drift) > .3 ? 'teeth' : S.sad > .3 ? 'oh' : 'laugh'; for (const n in mouths) mouths[n].visible = n === which; if (tongue) { tongue.rotation.y = Math.sin(T * 13) * .5 * (.3 + v); tongue.rotation.z = v * .8 + j(.2); } if (tail) tail.rotation.set(-v * .5, Math.sin(T * 15) * .6, 0); if (flag) flag.rotation.y = Math.sin(T * 10) * .22 * (1 + v) ;
     body.updateWorldMatrix(true, true);
     for (let i = 0; i < 2; i++) { const s = i ? 1 : -1, om = fromLocal(trunk, new V3(s * (who === 'bigode' ? .20 : who === 'fiapo' ? .15 : .175), tH - .10, -.01)); let al; const raise = S.party > .3 || (S.ar > .55 && i === 0 && who !== 'bigode') || (S.beckons > .3 && i === 1); if (raise) al = fromLocal(trunk, new V3(s * (.30 + j(.05)), tH + .50 + Math.sin(T * 14 + i * 2) * .06, -.05 + j(.06))); else al = fromLocal(guide, new V3(s * .215, .02, .02)); fold(arms[i], om, al, raise ? new V3(s, .2, .3) : new V3(s * .9, -.35, .5)); const qd = fromLocal(hip, new V3(s * .10, .03, -.04)); let pe; if (S.brakes > .3 && i === 0) pe = new V3(-.56, .10, -.18 + j(.03)); else if (S.drift && (S.drift > 0) === (i === 1)) pe = new V3(s * .60, .12, -.36 + j(.05)); else pe = new V3(s * (who === 'pacoca' ? .16 : .24), (who === 'bigode' ? .40 : who === 'pacoca' ? .60 : .40) + S.ar * .16, front.position.z + (who === 'pacoca' ? .30 : .10) + j(.015)); fold(legs[i], qd, pe, new V3(s * .25, 1, .1)); }
-    if (strap) { const o = fromLocal(trunk, new V3(0, strap.y, .15)), n = strap.n, L = strap.L / n; let y = o.y, z = o.z, x = o.x, an = mix(1.25, .12, Math.min(1, v * 1.35 + S.ar * .3)); for (let i = 0; i <= n; i++) { const on = Math.sin(T * 16 - i * 1.15) * .30 * (.25 + v) * (i / n + .2), w = strap.w * (.75 + .35 * i / n), a = i * 6; strap.p.set([x - w, y, z, x + w, y, z], a); const aa = an + on; strap.no.set([0, Math.cos(aa), Math.sin(aa), 0, Math.cos(aa), Math.sin(aa)], a); y -= Math.sin(aa) * L; z += Math.cos(aa) * L; x += (S.bend * .05 + S.drift * .06) + Math.sin(T * 12 - i) * .012; } strap.m.geometry.attributes.position.needsUpdate = strap.m.geometry.attributes.normal.needsUpdate = true; }
+    if (strap) { const o = fromLocal(trunk, new V3(0, strap.y, .15)), n = strap.n, L = strap.L / n; let y = o.y, z = o.z, x = o.x, an = mix(1.25, .12, Math.min(1, v * 1.35 + S.ar * .3)); for (let i = 0; i <= n; i++) { const on = Math.sin(T * 16 - i * 1.15) * .30 * (.25 + v) * (i / n + .2), w = strap.w * (.75 + .35 * i / n), a = i * 6; strap.p.set([x - w, y, z, x + w, y, z], a); const aa = an + on; strap.no.set([0, Math.cos(aa), Math.sin(aa), 0, Math.cos(aa), Math.sin(aa)], a); const z0 = z; y -= Math.sin(aa) * L; z += Math.cos(aa) * L; if (who === 'duda' && y < .74 && z > .55) { if (z0 <= .55) z = .55; else if (z < .70) y = .74; } x += (S.bend * .05 + S.drift * .06) + Math.sin(T * 12 - i) * .012; } strap.m.geometry.attributes.position.needsUpdate = strap.m.geometry.attributes.normal.needsUpdate = true; }
   };
   return C;
 }
