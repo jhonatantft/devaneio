@@ -17,6 +17,19 @@ export const GAMES = [
     },
   },
   {
+    id: 'avesso', name: 'Avesso',
+    en: {
+      genre: 'Exploration', summary: 'A raft, a planet made of sea and one button that turns the whole world inside out. What was the far side becomes the sky.', tags: ['Exploration', 'Surreal', 'Keyboard, gamepad or touch'],
+      specs: { 'Look': 'Endless sunset outside, glowing night inside', 'Download on opening': '1.4 MB', 'Runs on': 'Computers and phones' },
+      controls: [['A D', 'steer'], ['W S', 'sail'], ['Space', 'turn the world'], ['Mouse', 'look around'], ['P', 'pause'], ['M', 'sound']],
+    },
+    pt: {
+      genre: 'Exploração', summary: 'Uma jangada, um planeta feito de mar e um botão que vira o mundo inteiro do avesso. O outro lado do planeta passa a ser o céu.', tags: ['Exploração', 'Surreal', 'Teclado, controle ou toque'],
+      specs: { 'Visual': 'Pôr do sol sem fim por fora, noite que brilha por dentro', 'Baixa ao abrir': '1,4 MB', 'Roda em': 'Computador e celular' },
+      controls: [['A D', 'leme'], ['W S', 'vela'], ['Espaço', 'virar o mundo'], ['Mouse', 'olhar em volta'], ['P', 'pausa'], ['M', 'som']],
+    },
+  },
+  {
     id: 'ladeira', name: 'Ladeira',
     en: {
       genre: 'Racing', summary: 'Duda, Seu Bigode, Fiapo and Paçoca let their homemade karts go at the top of the hill. First one to the beach wins.', tags: ['Racing', 'Clay', 'Keyboard, gamepad or touch'],
