@@ -1,0 +1,6 @@
+// Catalog: every text on screen, in English and Portuguese. The texts of each game are in games.js.
+import { texts } from '../shared/lang.js';
+export const { say, fill } = texts({
+  en: { code: 'GitHub', all: 'All games', spotlight: 'Spotlight', details: 'Game details', footer: '© 2026 jhonatantft. Code and art are open, under the <a href="https://github.com/jhonatantft/devaneio/blob/main/LICENSE">MIT license</a>.', back: 'Back to the catalog', loading: 'Loading', play: 'Play', playGame: n => `Play ${n}`, desktopOnly: 'Desktop only', more: 'More info', moreAbout: n => `More about ${n}`, show: n => `Show ${n}`, pause: 'Pause the spotlight', resume: 'Play the spotlight', isNew: 'New', genre: 'Genre', controls: 'Controls', close: 'Close' },
+  pt: { code: 'GitHub', all: 'Todos os jogos', spotlight: 'Em destaque', details: 'Detalhes do jogo', footer: '© 2026 jhonatantft. Código e arte abertos, sob a <a href="https://github.com/jhonatantft/devaneio/blob/main/LICENSE">licença MIT</a>.', back: 'Voltar ao catálogo', loading: 'Carregando', play: 'Jogar', playGame: n => `Jogar ${n}`, desktopOnly: 'Só no computador', more: 'Mais informações', moreAbout: n => `Mais informações sobre ${n}`, show: n => `Mostrar ${n}`, pause: 'Pausar o destaque', resume: 'Tocar o destaque', isNew: 'Novo', genre: 'Gênero', controls: 'Controles', close: 'Fechar' },
+});
