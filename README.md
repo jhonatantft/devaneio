@@ -9,6 +9,7 @@
 | Game | What it is | Controls | Download on opening |
 |---|---|---|---|
 | [Sal e Ferro](https://jhonatantft.github.io/devaneio/#sal-e-ferro) | Third-person action with an anchor on a chain. Realistic look, asks for a good graphics card. | Keyboard and mouse | 36 or 58 MB, depending on the screen |
+| [Vitral](https://jhonatantft.github.io/devaneio/#vitral) | Stylish sword fighting in a cathedral at night, against figures who stepped down from the stained glass windows. | Keyboard, gamepad or touch | Under 1 MB |
 | [Vertigem](https://jhonatantft.github.io/devaneio/#vertigem) | Swinging and diving through an endless city printed like a comic book, after a dragon that steals its inks. | Keyboard, gamepad or touch | Under 1 MB |
 | [Avesso](https://jhonatantft.github.io/devaneio/#avesso) | A raft on a planet made of sea, and a button that turns the whole world inside out. | Keyboard, gamepad or touch | 1.4 MB |
 | [Ladeira](https://jhonatantft.github.io/devaneio/#ladeira) | A downhill race in homemade karts through a town made of clay, from the hilltop to the beach. | Keyboard, gamepad or touch | Under 1 MB |
@@ -30,6 +31,7 @@ Then open http://localhost:8000.
 index.html          the catalog
 catalog/            styles, code, images and clips of the catalog
 sal-e-ferro/        each game has its own folder and also opens by itself
+vitral/
 vertigem/
 avesso/
 ladeira/
@@ -44,6 +46,10 @@ qualities, open the game with `?q=high` or `?q=low`.
 
 In Avesso, `js/space.js` is the trick: every point of the planet passes through one special conformal map, on the CPU and
 in the shaders. Nothing is modeled twice, and shapes survive the turn because the map keeps angles.
+
+In Vitral, `js/base.js` holds the light: every material, the floor and the air ask the painted windows what color reaches them, so
+the glass on the wall is the glass on the ground. Enemies are bodies cut into flat panes by `js/sculpt.js`, and the panes that
+fall off really are missing.
 
 In Vertigem, `js/print.js` is the printing press: it takes the 3D picture apart into plates, moves them out of register, and
 puts dots, hatching and ink lines back on. The city never ends because `js/city.js` invents each block from its address.

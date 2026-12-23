@@ -17,6 +17,19 @@ export const GAMES = [
     },
   },
   {
+    id: 'vitral', name: 'Vitral',
+    en: {
+      genre: 'Stylish action', summary: 'The saints left their stained glass windows. With a blade made of the same glass, break them in style: the better you fight, the more the rose window lights up.', tags: ['Stylish action', 'Stained glass', 'Keyboard, gamepad or touch'],
+      specs: { 'Look': 'A cathedral lit through its own windows', 'Download on opening': 'Under 1 MB', 'Runs on': 'Computers and phones' },
+      controls: [['W A S D', 'walk'], ['Mouse', 'look around'], ['Click', 'blade'], ['Right click', 'shards'], ['E', 'launch'], ['Space', 'jump'], ['Shift', 'dodge'], ['Q', 'rose'], ['P', 'pause'], ['M', 'sound']],
+    },
+    pt: {
+      genre: 'Ação com estilo', summary: 'Os santos saíram dos vitrais. Com uma lâmina feita do mesmo vidro, quebre cada um com estilo: quanto melhor você luta, mais a rosácea acende.', tags: ['Ação com estilo', 'Vitral', 'Teclado, controle ou toque'],
+      specs: { 'Visual': 'Uma catedral iluminada pelos próprios vitrais', 'Baixa ao abrir': 'Menos de 1 MB', 'Roda em': 'Computador e celular' },
+      controls: [['W A S D', 'andar'], ['Mouse', 'olhar em volta'], ['Clique', 'lâmina'], ['Botão direito', 'cacos'], ['E', 'lançar para o alto'], ['Espaço', 'pular'], ['Shift', 'esquivar'], ['Q', 'rosácea'], ['P', 'pausa'], ['M', 'som']],
+    },
+  },
+  {
     id: 'vertigem', name: 'Vertigem',
     en: {
       genre: 'Action adventure', summary: 'A city printed like a comic book. Swing on lines of ink, dive between the towers and win back the colors from a dragon folded out of misprinted pages.', tags: ['Action adventure', 'Comic book', 'Keyboard, gamepad or touch'],
